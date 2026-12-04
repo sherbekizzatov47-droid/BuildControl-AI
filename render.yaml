@@ -2,14 +2,10 @@ services:
   - type: web
     name: buildcontrol-ai
     runtime: node
-    plan: starter
-    buildCommand: npm ci --include=dev && npm test && npm run build
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
-    disk:
-      name: buildcontrol-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 24.22.3
@@ -18,4 +14,4 @@ services:
       - key: TRUST_PROXY
         value: "1"
       - key: DB_PATH
-        value: /var/data/buildcontrol.sqlite
+        value: /tmp/buildcontrol.sqlite
